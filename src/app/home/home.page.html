@@ -7,14 +7,42 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
   <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <h1>{{ miTitulo }}</h1>
+    <ion-button (click)="cambiarTexto()">
+      Pulsame 🫦
+    </ion-button>
+    <ion-item>
+      <ion-input [(ngModel)]="miTitulo" placeholder="Escribe un título"> </ion-input>
+    </ion-item>
+    <h2>Lista de Asistencia</h2>
+<ion-list>
+  <ion-item *ngFor="let alumno of alumnos">
+    <ion-label>{{ alumno }}</ion-label>
+  </ion-item>
+</ion-list>
+
+<h3 *ngIf="alumnos.length === 0" style="color: red;">
+  No hay alumnos en clase
+</h3>
+
+<ion-button color="danger" (click)="alumnos = []">
+  Borrar Lista
+</ion-button>
+  <h2>Mini-Calculadora</h2>
+<ion-item>
+  <ion-label position="stacked">Número 1</ion-label>
+  <ion-input type="number" [(ngModel)]="num1"></ion-input>
+</ion-item>
+
+<ion-item>
+  <ion-label position="stacked">Número 2</ion-label>
+  <ion-input type="number" [(ngModel)]="num2"></ion-input>
+</ion-item>
+
+<ion-button (click)="sumar()">Sumar</ion-button>
+
+<p>Resultado: {{ resultado }}</p>
+
   </div>
 </ion-content>
